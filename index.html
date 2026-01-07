@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terima Kasih yang Imut!</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Font lucu */
+            background: linear-gradient(to bottom, #ffe6f7, #e6f7ff); /* Gradien pastel imut */
+            color: #333;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            overflow: hidden; /* Agar animasi tidak keluar layar */
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff69b4; /* Pink imut */
+            text-shadow: 2px 2px #ffb6c1;
+            animation: bounce 2s infinite; /* Animasi bounce untuk kesan lucu */
+        }
+        p {
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+        .gif-container {
+            margin: 20px auto;
+            width: 300px;
+            height: 200px;
+            cursor: pointer; /* Menunjukkan bisa diklik */
+            transition: transform 0.3s; /* Efek hover */
+        }
+        .gif-container:hover {
+            transform: scale(1.1); /* Membesar saat hover */
+        }
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px; /* Sudut bulat imut */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .popup.show {
+            display: block;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Terima Kasih! 😊❤️</h1>
+    <p>Untuk dara, yang selalu membuat hari saya lebih lucu dan imut! Klik GIF di bawah untuk kejutan spesial! 🎉</p>
+    
+    <!-- GIF yang bisa diklik -->
+    <div class="gif-container" id="gifContainer">
+        <img src="1767788056592.gif" alt="Kucing imut bergerak" />
+    </div>
+    
+    <!-- Pop-up yang muncul saat GIF diklik -->
+    <div class="popup" id="popup">
+        <h2>I LOVE YOU SAYANG! </h2>
+        <p>Terima kasih sekali lagi! Kamu adalah yang terbaik. 😘</p>
+        <button onclick="closePopup()">Tutup</button>
+    </div>
+    
+    <!-- Musik otomatis -->
+    <audio autoplay loop>
+        <source src="https://youtu.be/YoS5BwjY7ao?si=Z27_eXHYZjbdhrN1.mp3" type="audio/"> <!-- Ganti dengan URL musik lucu Anda, misalnya dari freesound.org -->
+        Browser Anda tidak mendukung tag audio.
+    </audio>
+    
+    <script>
+        // Fungsi untuk menangani klik GIF
+        document.getElementById('gifContainer').addEventListener('click', function() {
+            document.getElementById('popup').classList.add('show');
+            // Ubah warna latar belakang sebagai efek tambahan
+            document.body.style.background = 'linear-gradient(to bottom, #ffffe0, #ffe4e1)'; // Warna kuning pastel imut
+        });
+        
+        // Fungsi untuk menutup pop-up
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+            // Kembalikan warna latar asli
+            document.body.style.background = 'linear-gradient(to bottom, #ffe6f7, #e6f7ff)';
+        }
+    </script>
+</body>
+</html>
